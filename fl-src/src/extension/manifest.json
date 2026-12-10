@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "FloatLyrics Music Bridge",
+  "version": "0.2.2",
+  "description": "把任意音乐网页的当前歌曲和精确播放进度发送给 FloatLyrics（YouTube Music、Spotify、网易云、QQ 音乐等）。",
+  "permissions": [],
+  "host_permissions": ["http://127.0.0.1:17821/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*",
+        "https://open.spotify.com/*",
+        "https://music.163.com/*",
+        "https://y.music.163.com/*",
+        "https://y.qq.com/*",
+        "https://www.kugou.com/*",
+        "https://www.kuwo.cn/*",
+        "https://music.apple.com/*",
+        "https://music.qishui.com/*",
+        "https://www.lizhi.io/*",
+        "https://podcasts.apple.com/*",
+        "https://soundcloud.com/*",
+        "https://music.bilibili.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "FloatLyrics Bridge" }
+}

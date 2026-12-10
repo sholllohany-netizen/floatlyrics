@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>FloatLyrics 预览</title>
+  <link rel="stylesheet" href="../overlay/overlay.css">
+  <script type="module" src="./preview.js"></script>
+  <style>
+    /* Stage only: the controls, the title and the hint all live in the settings
+     * page now, so this document is a pure render surface. Nothing here paints
+     * a blur (see the note at the top of overlay.css). */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: default;
+      background: radial-gradient(125% 90% at 28% 8%, #1d2130, #0d0f16 74%);
+      transition: background 200ms ease;
+    }
+    body.bg-light {
+      background:
+        radial-gradient(120% 85% at 22% 15%, rgba(255, 255, 255, .9), transparent 58%),
+        linear-gradient(145deg, #dce3ef 0%, #c8d2e3 55%, #b5c3d9 100%);
+    }
+    body.bg-aurora {
+      background:
+        radial-gradient(95% 80% at 15% 15%, rgba(124, 134, 255, .52), transparent 58%),
+        radial-gradient(85% 85% at 88% 82%, rgba(45, 212, 191, .34), transparent 56%),
+        linear-gradient(155deg, #12172a 0%, #1c1b36 52%, #0e1624 100%);
+    }
+    #stage { padding: 14px 16px; box-sizing: border-box; width: 100%; height: 100%; }
+    #card { -webkit-app-region: no-drag; pointer-events: none; }
+    #viewport { width: 100%; }
+  </style>
+</head>
+<body class="bg-dark">
+  <div id="stage" class="al-h-center al-v-center">
+    <section id="card" aria-label="FloatLyrics 预览">
+      <div id="accent"></div>
+      <div id="viewport">
+        <div id="track" data-i18n-ignore>
+          <!-- Lines injected by preview.js -->
+        </div>
+      </div>
+      <div id="meta-row">
+        <span id="status-dot" class="playing"></span>
+        <div id="meta">晴天 — 周杰伦</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

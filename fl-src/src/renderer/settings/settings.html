@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- Same policy as the overlay: no inline script, no remote origins. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FloatLyrics 设置</title>
+<!-- Empty data icon: without it Chromium asks for /favicon.ico and logs a 404
+     on every open, which is noise when reading the console for real errors. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="settings.css">
+<script type="module" src="boot-presets.js"></script>
+<script type="module" src="boot-locale.js"></script>
+<script type="module" src="settings.js"></script>
+</head>
+<body data-tab="appearance">
+<div class="bg-aura" id="bg-aura" aria-hidden="true"></div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M4.5 14.5v-5M8.5 17.5v-11M12.5 15.5v-7M16.5 18.5v-13M20 13.5v-3"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>FloatLyrics</strong>
+      </span>
+    </div>
+
+    <nav class="nav" role="tablist" aria-label="设置分区">
+      <button type="button" class="nav-item" data-tab="appearance" role="tab" aria-selected="true">
+        <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17c2.8 0 5-2.2 5-5 0-5-4.5-9-10-9z"/></svg></span><span class="nav-label">外观</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="lyrics" role="tab" aria-selected="false">
+        <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="nav-label">歌词</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="sources" role="tab" aria-selected="false">
+        <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span><span class="nav-label">来源</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="system" role="tab" aria-selected="false">
+        <span class="nav-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M15 7h5M4 17h3M11 17h9"/><circle cx="13" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="nav-label">系统</span>
+      </button>
+    </nav>
+
+    <div class="nav-foot">
+      <span class="save-dot" id="save-dot" aria-hidden="true"></span>
+      <span id="save-state" role="status" aria-live="polite"></span>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="crumb">
+      <span id="page-title">外观</span>
+    </div>
+    <div class="search" role="search">
+      <input id="settings-search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="搜索设置（Ctrl K）" aria-label="搜索设置" aria-expanded="false" aria-controls="search-results">
+      <div id="search-results" class="search-pop" role="listbox" hidden></div>
+    </div>
+    <button type="button" class="icon-btn" id="preview-toggle" aria-pressed="true" title="折叠预览">›</button>
+  </header>
+
+  <main id="settings-main">
+
+    <!-- ============================== 外观 ============================== -->
+    <section class="tab" id="tab-appearance" data-tab="appearance" role="tabpanel" aria-label="外观">
+
+
+      <section class="section">
+        <div class="section-head"><h2>预设</h2></div>
+        <div class="preset-grid" id="preset-grid">
+          <button type="button" class="preset-card preset-custom" id="custom" data-preset-id="custom" role="button">
+            <span class="preset-preview custom-preview" aria-hidden="true"></span>
+            <span class="preset-name">自定义</span>
+
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>文字</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">字号</span></div>
+          <div class="ctl-num"><input type="number" name="fontSizePx" min="12" max="96" step="1"><span class="unit">px</span></div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">字体</span></div>
+          <input type="text" name="fontFamily" placeholder="Segoe UI" spellcheck="false">
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">字重</span></div>
+          <select name="fontWeight">
+            <option value="300">细</option>
+            <option value="400">常规</option>
+            <option value="500">中等</option>
+            <option value="600">半粗</option>
+            <option value="700" selected>粗</option>
+            <option value="800">特粗</option>
+            <option value="900">极粗</option>
+          </select>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">可见行数</span></div>
+          <select name="visibleLines">
+            <option value="1" selected>1 行</option>
+            <option value="2">2 行</option>
+            <option value="3">3 行</option>
+            <option value="4">4 行</option>
+          </select>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">行距</span></div>
+          <div class="ctl-num"><input type="number" name="lineSpacingPx" min="0" max="40" step="1"><span class="unit">px</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>颜色</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">颜色跟随封面</span></div>
+          <label class="switch"><input type="checkbox" name="fillColorFromArt" checked><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">当前行</span></div>
+          <span class="ctl-color"><input type="color" name="colorCurrent"><code class="hex"></code></span>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">下一行</span></div>
+          <span class="ctl-color"><input type="color" name="colorNext"><code class="hex"></code></span>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">填色</span></div>
+          <span class="ctl-color"><input type="color" name="colorFill"><code class="hex"></code></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>效果</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">描边</span></div>
+          <label class="switch"><input type="checkbox" name="strokeEnabled"><i></i></label>
+        </div>
+
+        <div data-needs="strokeEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">描边颜色</span></div>
+          <span class="ctl-color"><input type="color" name="strokeColor"><code class="hex"></code></span>
+        </div>
+
+        <div data-needs="strokeEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">描边宽度</span></div>
+          <div class="ctl-num"><input type="number" name="strokeWidthPx" min="0" max="6" step="0.1"><span class="unit">px</span></div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">发光</span></div>
+          <label class="switch"><input type="checkbox" name="glowEnabled"><i></i></label>
+        </div>
+
+        <div data-unmet data-needs="glowEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">光晕颜色</span></div>
+          <span class="ctl-color"><input type="color" name="glowColor"><code class="hex"></code></span>
+        </div>
+
+        <div data-unmet data-needs="glowEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">光晕半径</span></div>
+          <div class="ctl-num"><input type="number" name="glowRadiusPx" min="0" max="30" step="1"><span class="unit">px</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>底与透明度</h2></div>
+
+        <div class="setting stack">
+          <div class="setting-text"><span class="setting-title">歌词透明度</span></div>
+          <div class="ctl-range"><input type="range" name="textOpacity" min="0.2" max="1" step="0.01" value="0.88"><output data-for="textOpacity">88%</output></div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">胶囊底</span></div>
+          <label class="switch"><input type="checkbox" name="pillEnabled"><i></i></label>
+        </div>
+
+        <div data-unmet data-needs="pillEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">底色</span></div>
+          <span class="ctl-color"><input type="color" name="pillColor"><code class="hex"></code></span>
+        </div>
+
+        <div data-unmet data-needs="pillEnabled" class="setting stack">
+          <div class="setting-text"><span class="setting-title">背景浓度</span></div>
+          <div class="ctl-range"><input type="range" name="pillOpacity" min="0" max="0.6" step="0.01" value="0.18"><output data-for="pillOpacity">18%</output></div>
+        </div>
+
+        <div data-unmet data-needs="pillEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">圆角</span></div>
+          <div class="ctl-num"><input type="number" name="pillRadiusPx" min="0" max="40" step="1"><span class="unit">px</span></div>
+        </div>
+
+        <div data-unmet data-needs="pillEnabled" class="setting">
+          <div class="setting-text"><span class="setting-title">左右留白</span></div>
+          <div class="ctl-num"><input type="number" name="pillPaddingX" min="0" max="60" step="1"><span class="unit">px</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>布局</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">水平对齐</span></div>
+          <select name="alignH"><option value="left">左</option><option value="center" selected>中</option><option value="right">右</option></select>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">垂直位置</span></div>
+          <select name="alignV"><option value="top">上</option><option value="center">中</option><option value="bottom" selected>下</option></select>
+        </div>
+
+        <div class="setting stack">
+          <div class="setting-text"><span class="setting-title">最大宽度</span></div>
+          <div class="ctl-range"><input type="range" name="maxWidthPct" min="0.2" max="1" step="0.05" value="1"><output data-for="maxWidthPct">100%</output></div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">换行淡入</span></div>
+          <div class="ctl-num"><input type="number" name="transitionMs" min="0" max="800" step="10"><span class="unit">ms</span></div>
+        </div>
+      </section>
+
+      <section class="section section-foot">
+        <button type="button" class="btn btn-danger-ghost" data-reset="appearance">外观恢复默认</button>
+      </section>
+    </section>
+
+    <!-- ============================== 歌词 ============================== -->
+    <section class="tab" id="tab-lyrics" data-tab="lyrics" role="tabpanel" aria-label="歌词">
+
+
+      <span class="anchor" id="tab-karaoke"></span>
+      <section class="section">
+        <div class="section-head"><h2>逐字填色</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">开启逐字</span></div>
+          <label class="switch"><input type="checkbox" name="enabled"><i></i></label>
+        </div>
+
+        <div data-needs="enabled" class="setting stack">
+          <div class="setting-text"><span class="setting-title">边缘柔和度</span></div>
+          <div class="ctl-range"><input type="range" name="fillFeatherPx" min="0" max="24" step="1" value="6"><output data-for="fillFeatherPx">6px</output></div>
+        </div>
+
+        <div data-needs="enabled" class="setting">
+          <div class="setting-text"><span class="setting-title">行级进度条</span></div>
+          <label class="switch"><input type="checkbox" name="lineProgress"><i></i></label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>双语</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">显示译文行</span></div>
+          <label class="switch"><input type="checkbox" name="showTranslation"><i></i></label>
+        </div>
+
+        <div data-unmet data-needs="showTranslation" class="setting stack">
+          <div class="setting-text"><span class="setting-title">译文缩放</span></div>
+          <div class="ctl-range"><input type="range" name="translationScale" min="0.4" max="1" step="0.01" value="0.72"><output data-for="translationScale">72%</output></div>
+        </div>
+
+        <div class="translation-preview" id="translation-preview" data-i18n-ignore>
+          <span class="tl-main">夜空中最亮的星</span>
+          <span class="tl-sub">The brightest star in the night sky</span>
+        </div>
+      </section>
+
+      <span class="anchor" id="tab-offsets"></span>
+      <section class="section">
+        <div class="section-head"><h2>时间校准</h2></div>
+
+        <div class="offset-hero">
+          <div class="offset-value"><span id="current-global-math">0</span><span class="unit">ms</span></div>
+          <div class="offset-label">全局偏移</div>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">直接输入</span></div>
+          <div class="ctl-num"><input type="number" id="global-offset-input" min="-15000" max="15000" step="10" aria-label="全局偏移毫秒"><span class="unit">ms</span></div>
+        </div>
+
+        <div class="nudge-row">
+          <button type="button" class="btn btn-ghost" data-nudge="-500">−500</button>
+          <button type="button" class="btn btn-ghost" data-nudge="-100">−100</button>
+          <button type="button" class="btn btn-ghost" data-nudge="-10">−10</button>
+          <button type="button" class="btn btn-ghost" data-nudge="10">+10</button>
+          <button type="button" class="btn btn-ghost" data-nudge="100">+100</button>
+          <button type="button" class="btn btn-ghost" data-nudge="500">+500</button>
+          <button type="button" class="btn btn-ghost" data-nudge="reset">归零</button>
+        </div>
+
+        <div class="setting stack">
+          <div class="setting-text"><span class="setting-title">这首歌单独微调</span></div>
+          <div id="song-offset-container" class="song-offset"></div>
+        </div>
+      </section>
+
+      <section class="section section-foot">
+        <button type="button" class="btn btn-danger-ghost" data-reset="karaoke">歌词设置恢复默认</button>
+      </section>
+    </section>
+
+    <!-- ============================== 来源 ============================== -->
+    <section class="tab" id="tab-sources" data-tab="sources" role="tabpanel" aria-label="来源">
+
+
+      <section class="section">
+        <div class="now-card" id="now-card">
+          <div class="now-main">
+            <span class="now-title" id="now-title">未在播放</span>
+            <span class="now-sub" id="now-sub">打开任意播放器即可</span>
+          </div>
+          <div class="now-pills">
+            <span class="pill" id="pill-playing">检测中…</span>
+            <span class="pill" id="pill-extension">扩展未连接</span>
+          </div>
+        </div>
+        <div class="last-verdict" id="last-verdict">
+          <span class="verdict-dot" aria-hidden="true"></span>
+          <span id="verdict-line">还没有查过</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>开关与顺序</h2></div>
+        <div class="source-list" id="source-list">
+          <form class="source-row" data-key="lrclib">
+            <span class="drag" aria-hidden="true">⋮⋮</span>
+            <span class="src-name">LRCLIB</span>
+            <span class="src-tag" data-role="health">行级</span>
+            <span class="src-order">
+              <button type="button" class="order-btn" data-key="lrclib" data-move="up" aria-label="上移">↑</button>
+              <button type="button" class="order-btn" data-key="lrclib" data-move="down" aria-label="下移">↓</button>
+            </span>
+            <label class="switch sm"><input type="checkbox" name="lrclib"><i></i></label>
+          </form>
+          <form class="source-row" data-key="netease">
+            <span class="drag" aria-hidden="true">⋮⋮</span>
+            <span class="src-name">网易云</span>
+            <span class="src-tag" data-role="health">行级 + 逐字</span>
+            <span class="src-order">
+              <button type="button" class="order-btn" data-key="netease" data-move="up" aria-label="上移">↑</button>
+              <button type="button" class="order-btn" data-key="netease" data-move="down" aria-label="下移">↓</button>
+            </span>
+            <label class="switch sm"><input type="checkbox" name="netease"><i></i></label>
+          </form>
+          <form class="source-row" data-key="qq">
+            <span class="drag" aria-hidden="true">⋮⋮</span>
+            <span class="src-name">QQ 音乐</span>
+            <span class="src-tag" data-role="health">逐字</span>
+            <span class="src-order">
+              <button type="button" class="order-btn" data-key="qq" data-move="up" aria-label="上移">↑</button>
+              <button type="button" class="order-btn" data-key="qq" data-move="down" aria-label="下移">↓</button>
+            </span>
+            <label class="switch sm"><input type="checkbox" name="qq"><i></i></label>
+          </form>
+          <form class="source-row" data-key="kugou">
+            <span class="drag" aria-hidden="true">⋮⋮</span>
+            <span class="src-name">酷狗</span>
+            <span class="src-tag" data-role="health">逐字</span>
+            <span class="src-order">
+              <button type="button" class="order-btn" data-key="kugou" data-move="up" aria-label="上移">↑</button>
+              <button type="button" class="order-btn" data-key="kugou" data-move="down" aria-label="下移">↓</button>
+            </span>
+            <label class="switch sm"><input type="checkbox" name="kugou"><i></i></label>
+          </form>
+          <form class="source-row" data-key="qishui">
+            <span class="drag" aria-hidden="true">⋮⋮</span>
+            <span class="src-name">汽水音乐</span>
+            <span class="src-tag" data-role="health">逐字</span>
+            <span class="src-order">
+              <button type="button" class="order-btn" data-key="qishui" data-move="up" aria-label="上移">↑</button>
+              <button type="button" class="order-btn" data-key="qishui" data-move="down" aria-label="下移">↓</button>
+            </span>
+            <label class="switch sm"><input type="checkbox" name="qishui"><i></i></label>
+          </form>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>来源状态</h2><button type="button" class="btn btn-ghost sm" data-action="refresh-sources">刷新</button></div>
+        <div class="source-board" id="source-board"></div>
+        <p class="hint" id="board-hint"></p>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>优先识别的应用</h2></div>
+        <div class="setting stack">
+          <div class="setting-text"><span class="setting-title">进程名</span></div>
+          <textarea name="preferredApps" rows="5" spellcheck="false" placeholder="chrome.exe&#10;msedge.exe"></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>手动搜索换源</h2></div>
+        <div class="search-form">
+          <input type="text" id="search-title" placeholder="歌名" spellcheck="false">
+          <input type="text" id="search-artist" placeholder="歌手（可空）" spellcheck="false">
+          <button type="button" class="btn btn-primary" id="lyric-search-btn">搜索</button>
+        </div>
+        <div class="search-progress" id="search-progress" hidden>
+          <div class="leg"><span>行级</span><i data-leg="line"></i></div>
+          <div class="leg"><span>逐字</span><i data-leg="word"></i></div>
+        </div>
+        <div id="lyric-search-results" class="search-results"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>本地歌词</h2></div>
+        <div class="drop-zone" id="local-lrc-drop">
+          <span>点击或将 .lrc 文件拖到这里，或粘贴到下面</span>
+        </div>
+        <textarea id="local-lrc-input" rows="6" spellcheck="false" placeholder="[00:12.34]这一行歌词"></textarea>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" id="local-lrc-apply">应用</button>
+          <button type="button" class="btn btn-ghost" id="local-lrc-clear">清除</button>
+          <span class="hint" id="local-lrc-status"></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>最近动态</h2>
+          <span class="row-actions">
+            <button type="button" class="btn btn-ghost sm" data-action="refresh-log">刷新</button>
+            <button type="button" class="btn btn-ghost sm" data-action="copy-log">复制</button>
+            <button type="button" class="btn btn-ghost sm" data-action="open-log">原始日志</button>
+          </span>
+        </div>
+        <div class="console" id="sources-console"></div>
+        <div class="console raw" id="raw-log" hidden></div>
+      </section>
+    </section>
+
+    <!-- ============================== 系统 ============================== -->
+    <section class="tab" id="tab-system" data-tab="system" role="tabpanel" aria-label="系统">
+
+
+      <span class="anchor" id="tab-guide"></span>
+      <section class="section">
+        <div class="section-head"><h2>快速开始</h2><button type="button" class="btn btn-ghost sm" data-action="open-wizard">重新播放向导</button></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost" data-action="open-extension">打开扩展文件夹</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>启动</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">界面语言</span></div>
+          <select name="language"><option value="auto" selected>跟随系统</option><option value="zh">简体中文</option><option value="en">English</option></select>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">开机自启动</span></div>
+          <label class="switch"><input type="checkbox" name="autoStart"><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">启动时不显示</span></div>
+          <label class="switch"><input type="checkbox" name="startHidden"><i></i></label>
+        </div>
+      </section>
+
+      <span class="anchor" id="tab-behavior"></span>
+      <section class="section">
+        <div class="section-head"><h2>显示与隐藏</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">锁定位置</span></div>
+          <label class="switch"><input type="checkbox" name="locked" checked><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">全屏时自动隐藏</span></div>
+          <label class="switch"><input type="checkbox" name="autoHideFullscreen"><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">暂停时隐藏</span></div>
+          <label class="switch"><input type="checkbox" name="hideOnPause"><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">记住每个程序的位置</span></div>
+          <label class="switch"><input type="checkbox" name="rememberPerApp"><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">浮动提示</span></div>
+          <label class="switch"><input type="checkbox" name="showNotices"><i></i></label>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">样式预览</span></div>
+          <label class="switch"><input type="checkbox" name="demoMode"><i></i></label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>歌曲信息卡</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">显示信息卡</span></div>
+          <label class="switch"><input type="checkbox" name="showMetaCard"><i></i></label>
+        </div>
+
+        <div data-needs-off="showMetaCard" class="setting">
+          <div class="setting-text"><span class="setting-title">换歌时弹一下</span></div>
+          <label class="switch"><input type="checkbox" name="showMetaOnTrackChange"><i></i></label>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>快捷键</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">锁定 / 解锁</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyToggleLock" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">显示 / 隐藏</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyToggleVisible" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">样式预览</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyToggleDemo" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">打开设置</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyOpenSettings" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">校准 +500ms</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyOffsetPlus" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">校准 −500ms</span></div>
+          <kbd class="hotkey-wrap"><input class="hotkey-input" type="text" name="hotkeyOffsetMinus" readonly><span class="conflict" hidden></span></kbd>
+        </div>
+      </section>
+
+      <span class="anchor" id="tab-cache"></span>
+      <section class="section">
+        <div class="section-head"><h2>缓存</h2><button type="button" class="btn btn-ghost sm" data-action="refresh-cache">刷新</button></div>
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-num" id="stat-positive">—</span><span class="stat-label">已找到</span></div>
+          <div class="stat"><span class="stat-num" id="stat-negative">—</span><span class="stat-label">判定没有</span></div>
+          <div class="stat"><span class="stat-num" id="stat-bytes">—</span><span class="stat-label">占用</span></div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost" data-action="clear-negative">清空「没有」记录</button>
+          <button type="button" class="btn btn-danger-ghost" data-action="clear-all">清空全部缓存</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>关于</h2></div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">版本</span></div>
+          <strong id="info-version">—</strong>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">平台</span></div>
+          <strong id="info-platform">—</strong>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">数据目录</span></div>
+          <code class="path" id="info-config-path">—</code>
+        </div>
+
+        <div class="setting">
+          <div class="setting-text"><span class="setting-title">缓存目录</span></div>
+          <code class="path" id="info-cache-dir">—</code>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><h2>维护</h2></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-ghost" data-action="copy-diagnostic">复制诊断信息</button>
+          <button type="button" class="btn btn-ghost" data-action="fix-netease">修复网易云同步</button>
+        </div>
+      </section>
+
+      <section class="section section-foot danger">
+        <div class="section-head"><h2>恢复默认</h2></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-danger-ghost" data-reset="appearance">外观</button>
+          <button type="button" class="btn btn-danger-ghost" data-reset="karaoke">歌词</button>
+          <button type="button" class="btn btn-danger-ghost" data-reset="sources">来源</button>
+          <button type="button" class="btn btn-danger-ghost" data-reset="behavior">行为</button>
+          <button type="button" class="btn btn-danger-ghost" data-reset="hotkeys">快捷键</button>
+          <button type="button" class="btn btn-danger" data-reset="all">全部</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <aside class="preview-rail" id="preview-rail">
+    <div class="preview-head">
+      <span>实时预览</span>
+      <div class="preview-bg-bar" role="group" aria-label="背景">
+        <button type="button" class="bg-chip active" data-preview-bg="dark" aria-pressed="true">深色</button>
+        <button type="button" class="bg-chip" data-preview-bg="light" aria-pressed="false">浅色</button>
+        <button type="button" class="bg-chip" data-preview-bg="aurora" aria-pressed="false">极光</button>
+      </div>
+      <button type="button" class="icon-btn sm" id="preview-collapse" aria-label="折叠预览">›</button>
+    </div>
+    <div class="preview-stage">
+      <iframe id="preview-frame" src="./preview.html" title="歌词预览"></iframe>
+    </div>
+    <div class="preview-meta">
+      <button type="button" class="btn btn-ghost sm" id="preview-play">暂停</button>
+      <span class="preview-summary" id="preview-summary"></span>
+    </div>
+    <!-- Live source health on the landing page: latency, breaker state and the
+         source currently on screen. The full board with history stays on 来源. -->
+    <div class="rail-sources" id="rail-sources">
+      <div class="rail-sources-head">
+        <span>实时源</span>
+        <button type="button" class="link-btn" id="rail-sources-more">详情 ›</button>
+      </div>
+      <div class="rail-list" id="rail-source-list"></div>
+    </div>
+  </aside>
+</div>
+
+<dialog id="wizard" class="wizard">
+  <form method="dialog" class="wizard-body">
+    <div class="wizard-steps" id="wizard-steps" aria-hidden="true"></div>
+    <h2 id="wizard-title">先听见音乐</h2>
+    <p class="wizard-copy" id="wizard-copy">随便打开一个播放器放首歌，FloatLyrics 会自动读出歌名。</p>
+    <div class="wizard-slot" id="wizard-slot"></div>
+    <div class="wizard-actions">
+      <button type="button" class="btn btn-ghost" id="wizard-skip">跳过</button>
+      <button type="button" class="btn btn-primary" id="wizard-next">下一步</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

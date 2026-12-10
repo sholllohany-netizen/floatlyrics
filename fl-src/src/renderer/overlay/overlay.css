@@ -1,0 +1,179 @@
+/* Registered so the three lyric colours can be TRANSITIONED. An art-derived
+   palette arrives a fraction of a second after the first line is on screen (the
+   catalogues are a network round trip behind), and an unregistered custom
+   property snaps: the words jump from the old colour to the new one at whatever
+   moment the fetch lands, which reads as a glitch rather than as a theme. With
+   a syntax the engine can interpolate, the same arrival is a fade. */
+@property --c-fill { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --c-cur { syntax: '<color>'; inherits: true; initial-value: #8a8a93; }
+@property --c-next { syntax: '<color>'; inherits: true; initial-value: #5a5a63; }
+@property --c-trans { syntax: '<color>'; inherits: true; initial-value: #8e909b; }
+
+:root {
+  /* 600ms: long enough to read as a change of light, short enough that the first
+     line of a new song is fully in its own colour before anyone reads it. */
+  transition: --c-fill 600ms ease, --c-cur 600ms ease, --c-next 600ms ease, --c-trans 600ms ease;
+  --fs: 24px;
+  --ff: 'Segoe UI';
+  --ff-fallback: 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --fw: 700;
+  --lh: 34px;
+  /* Main glyph band only. Equals --lh when bilingual is off, so the on-state
+     rule that shrinks .layer to this band is a no-op in the feature-off case. */
+  --lh-main: 34px;
+  --c-cur: #8a8a93;
+  --c-next: #5a5a63;
+  --c-fill: #ffffff;
+  --stroke: none;
+  --stroke-thin: none;
+  --glow: 0 3px 18px rgba(0,0,0,.55);
+  --text-opacity: .88;
+  --transition-ms: 220ms;
+  --feather: 5px;
+  --fill-x: 0px;
+  --visible-lines: 1;
+  --max-width-pct: .72;
+  /* Translation sub-line: size as a fraction of the main line, coloured like the
+     dimmer "next" line by default. Consumed only by .trans below. */
+  --trans-scale: .72;
+  --c-trans: #8e909b;
+}
+html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:transparent; user-select:none; -webkit-user-select:none; }
+body { cursor:grab; }
+body.locked { cursor:default; }
+body.dragging { cursor:grabbing; }
+#stage { position:absolute; inset:0; display:flex; flex-direction:column; padding:10px; box-sizing:border-box; pointer-events:none; }
+#stage.al-h-left { align-items:flex-start; } #stage.al-h-center { align-items:center; } #stage.al-h-right { align-items:flex-end; }
+#stage.al-v-top { justify-content:flex-start; } #stage.al-v-center { justify-content:center; } #stage.al-v-bottom { justify-content:flex-end; }
+#card { position:relative; display:flex; flex:0 0 auto; flex-direction:column; align-items:center; width:100%; max-width:100%; min-height:32px; padding:6px 10px; box-sizing:border-box; border:1px solid transparent; border-radius:16px; background:transparent; box-shadow:none; pointer-events:auto; -webkit-app-region:no-drag; }
+/* The pill background is driven entirely by the user's capsule controls. The
+   colour and opacity are composited with color-mix so a single slider pair
+   (colour + opacity) governs the fill, and the radius / horizontal padding are
+   the user's own - none of these were reaching the card before. The vertical
+   padding is the metrics-derived --pill-pad-y (pillPadYFor) so the card never
+   clips the first/last row and matches the height overlayLayout reserves. */
+body.pill-on #card { border-color:rgba(255,255,255,.14); background:color-mix(in srgb, var(--pill-color) calc(var(--pill-opacity) * 100%), transparent); border-radius:var(--pill-radius); padding-left:var(--pill-pad-x); padding-right:var(--pill-pad-x); padding-top:calc(6px + var(--pill-pad-y)); padding-bottom:calc(6px + var(--pill-pad-y)); box-shadow:0 10px 28px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.11); }
+/* A single hairline of the fill colour, brightest in the middle and gone at
+   both ends. Only shown on a capsule card so it never floats in mid-air. */
+#accent { position:absolute; left:50%; top:0; width:38%; height:1px; transform:translateX(-50%); border-radius:99px; background:linear-gradient(90deg, transparent 0%, var(--c-fill) 50%, transparent 100%); opacity:.6; }
+body:not(.pill-on) #accent { display:none; }
+#viewport { position:relative; width:100%; height:calc(var(--lh) * var(--visible-lines)); overflow:hidden; }
+#placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:rgba(235,242,255,.68); font-family:var(--ff),var(--ff-fallback); font-size:calc(var(--fs) * .72); font-weight:600; letter-spacing:.02em; text-shadow:var(--glow); pointer-events:none; }
+#placeholder:empty { display:none; }
+#track { position:absolute; left:0; top:0; width:100%; will-change:transform; transition:opacity .22s ease, filter .22s ease; }
+#track.animated { transition:transform var(--transition-ms) cubic-bezier(.22,.61,.36,1), opacity .22s ease, filter .22s ease; }
+/* Held through a track change: the words are the previous song's, so they fade
+   back instead of freezing at full strength and reading as the current line.
+   6% + 3px blur keeps a hint of the panel's shape without the ghost of the old
+   line fighting the placeholder for the same pixels - measured against 0% (reads
+   as a blank panel, which is the flash 2.3.6 removed) and 13% (two texts over
+   each other, neither legible). */
+#viewport.stale #track { opacity:.06; filter:blur(3px); }
+#viewport.stale #placeholder { color:rgba(235,242,255,.92); }
+.line { position:relative; width:100%; height:var(--lh); display:flex; }
+.line.al-h-left { justify-content:flex-start; } .line.al-h-center { justify-content:center; } .line.al-h-right { justify-content:flex-end; }
+/* A row that is wider than the window even at the minimum readable size. It is
+   slid rather than centred, so the slide starts from the line's own beginning
+   and the fill mask - which is sized to the row's box - covers all of it. */
+.line.over-wide { justify-content:flex-start; }
+/* The card's usable width is the user's maxWidthPct of the viewport. The JS
+   fit/pan maths read the same fraction (see LyricView._availWidth) so the two
+   agree; a floored row overrides this with max-width:none inline. */
+.row { position:relative; max-width:calc(100% * var(--max-width-pct)); font-size:var(--fs); transform-origin:center center; }
+.layer { white-space:pre; font-family:var(--ff),var(--ff-fallback); font-size:inherit; font-weight:var(--fw); line-height:var(--lh); letter-spacing:.01em; }
+.layer span { display:inline-block; }
+.layer.base { position:relative; opacity:var(--text-opacity); }
+.layer.fill { position:absolute; inset:0; pointer-events:none; opacity:var(--text-opacity); -webkit-mask-image:linear-gradient(to right,#000 0px,#000 max(0px,calc(var(--fill-x) - var(--feather) * 0.5)),transparent min(calc(var(--fill-x) * 2),calc(var(--fill-x) + var(--feather) * 0.5)),transparent 100%); mask-image:linear-gradient(to right,#000 0px,#000 max(0px,calc(var(--fill-x) - var(--feather) * 0.5)),transparent min(calc(var(--fill-x) * 2),calc(var(--fill-x) + var(--feather) * 0.5)),transparent 100%); }
+/* The fill layer carries a mask-image, so the browser lifts it onto its own
+   compositing layer and rasterizes its glyphs with grayscale antialiasing,
+   while the in-flow base layer would use subpixel antialiasing. The two edge
+   coverages disagree by up to ~1px, which used to show the base layer's color
+   as a light rim around every sung glyph. Padding the fill glyphs with
+   same-color dilation shadows closed that seam but visibly bolded the sung
+   text (user rejected it). Instead, promote the current line's base layer to
+   a compositing layer too: both layers then rasterize with the same grayscale
+   AA, their glyph edges coincide pixel-for-pixel, and no padding is needed. */
+.line.current .layer.base { color:var(--c-cur); text-shadow:var(--stroke),var(--glow); transform:translateZ(0); }
+.line.current .layer.fill { color:var(--c-fill); text-shadow:var(--stroke),var(--glow); }
+.line:not(.current) .layer.base { color:var(--c-next); opacity:calc(var(--text-opacity) * .72); text-shadow:var(--stroke); }
+body.karaoke-off .layer.fill, .line:not(.current) .layer.fill { display:none; }
+.pill { display:none; }
+/* A 2px progress bar under the CURRENT line only. It is not karaoke: the glyphs
+   are never filled by it - it merely tracks how far the playhead is through a
+   line that has no per-word timeline, so line-level lyrics still read as "in
+   progress". Hidden unless the row carries .show-progress. */
+.line-progress { position:absolute; left:0; bottom:0; height:2px; width:var(--line-progress, 0%); border-radius:2px; background:var(--c-fill); opacity:.7; pointer-events:none; }
+.row:not(.show-progress) .line-progress { display:none; }
+/* The translation sub-line. A sibling of .layer.base / .layer.fill (never a child
+   of them), so the karaoke fill mask never sweeps across it. Anchored at the top
+   of the reserved translation band (--lh-main), which sits below the main glyph
+   band inside the same .row; the line-positioning math in lines.js (driven by
+   metrics.lineHeightFor) is untouched because .line's height already includes
+   this band. Hidden when empty or when the feature is off (body.show-translation). */
+.trans { position:absolute; left:0; right:0; top:var(--lh-main); white-space:pre; font-family:var(--ff),var(--ff-fallback); font-size:calc(var(--fs) * var(--trans-scale, .72)); /* A sub-line at the main weight competes with the lyric it is translating; capping it at 500 keeps the hierarchy without overruling a user who chose a lighter weight (min() never raises it). */ font-weight:min(var(--fw), 500); line-height:1.3; color:var(--c-trans, var(--c-next)); opacity:calc(var(--text-opacity) * .76); text-shadow:var(--stroke-thin); pointer-events:none; }
+.trans:empty { display:none; }
+body:not(.show-translation) .trans { display:none; }
+/* With bilingual on, the main glyphs' line box shrinks to the main band so the
+   reserved translation band below it stays empty. Off: --lh and --lh-main are
+   equal, so this rule is a no-op. */
+body.show-translation .layer { line-height: var(--lh-main); }
+/* The progress bar belongs under the main text, not under the translation. */
+body.show-translation .line-progress { top: calc(var(--lh-main) - 2px); bottom: auto; }
+body.meta-off:not(.meta-peeking) #meta-row { display:none; }
+/* The OSD chip is anchored to the card bottom, which is exactly where the
+   metadata row sits, so a long notice used to bleed through the artist line.
+   Fading the row out while a notice is up keeps both readable and costs no
+   layout change - the row still occupies its space. */
+body.osd-on #meta-row { opacity:0; }
+#meta-row { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:16px; margin-top:3px; opacity:.82; transition:opacity 160ms ease; }
+/* The dot is the only live indicator on the surface, so it carries the whole
+   playing/paused distinction: filled and haloed while playing, a flat dim dot
+   otherwise. Colour and halo live here and the renderer only toggles .playing,
+   which keeps the two states from being spelled out twice. */
+#status-dot { width:6px; height:6px; flex:0 0 auto; border-radius:50%; background:rgba(235,242,255,.45); box-shadow:none; transition:background 200ms ease, box-shadow 200ms ease; }
+#status-dot.playing { background:var(--c-fill); box-shadow:0 0 0 3px color-mix(in srgb, var(--c-fill) 22%, transparent), 0 0 12px var(--c-fill); }
+#meta { min-width:0; max-width:100%; overflow:hidden; color:rgba(236,240,248,.78); font-family:var(--ff),var(--ff-fallback); font-size:max(11px, calc(var(--fs) * .36)); font-weight:500; letter-spacing:.02em; text-align:center; text-overflow:ellipsis; white-space:nowrap; text-shadow:var(--stroke-thin), 0 1px 4px rgba(0,0,0,.45); }
+#meta:empty { display:none; }
+/* Hover chrome: compact floating dark pill at top-right so controls never
+   bleed illegibly into lyric glyphs or collide with the top-left drag chip. */
+#hover-actions { position:absolute; right:8px; top:6px; z-index:4; display:flex; align-items:center; gap:2px; padding:3px 4px; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:rgba(11,13,20,.86); box-shadow:0 6px 18px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.07); transform:translateY(-2px); opacity:0; pointer-events:none; transition:opacity 150ms ease, transform 150ms ease; }
+#card:hover #hover-actions, body.unlocked #hover-actions { opacity:1; transform:translateY(0); pointer-events:auto; }
+#hover-actions button { display:grid; place-items:center; width:24px; height:24px; padding:0; border:0; border-radius:999px; color:rgba(236,240,248,.74); background:transparent; cursor:pointer; pointer-events:auto; transition:background 120ms ease, color 120ms ease, transform 90ms ease; }
+#hover-actions button:hover { color:#fff; background:rgba(124,134,255,.22); }
+#hover-actions button:active { transform:scale(.9); background:rgba(124,134,255,.34); }
+#hover-actions button:focus-visible { outline:none; color:#fff; box-shadow:0 0 0 2px rgba(124,134,255,.6); }
+#hover-actions svg { display:block; width:14px; height:14px; }
+/* State is carried on the element, so the icon swap is pure CSS and the
+   renderer never has to rewrite markup mid-frame. */
+#cmd-toggle .ico-pause, #toggle-lock .ico-locked { display:none; }
+#cmd-toggle[data-state="playing"] .ico-play { display:none; }
+#cmd-toggle[data-state="playing"] .ico-pause { display:block; }
+#toggle-lock[data-locked="true"] .ico-unlocked { display:none; }
+#toggle-lock[data-locked="true"] .ico-locked { display:block; }
+/* On-screen status chip: a flat, high-contrast dark pill near the card bottom.
+   Hidden until showOsd() adds .show. */
+#osd { position:absolute; left:50%; bottom:6px; z-index:5; transform:translateX(-50%); max-width:86%; padding:5px 13px; box-sizing:border-box; border:1px solid rgba(255,255,255,.11); border-radius:999px; background:rgba(11,13,20,.9); box-shadow:0 6px 20px rgba(0,0,0,.4); color:rgba(240,242,250,.94); font-family:var(--ff),var(--ff-fallback); font-size:11px; font-weight:500; line-height:1.4; letter-spacing:.01em; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none; opacity:0; transition:opacity 160ms ease; }
+#osd.show { opacity:1; }
+
+/* Only while unlocked. Anchored top-left so it never overlaps #hover-actions. */
+#drag-hint { position:absolute; left:8px; top:6px; z-index:3; padding:3px 9px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(11,13,20,.72); color:rgba(235,240,252,.72); font-family:var(--ff),var(--ff-fallback); font-size:10px; font-weight:500; line-height:1.4; letter-spacing:.04em; opacity:0; transition:opacity 160ms ease; }
+body.unlocked #drag-hint { opacity:1; }
+.no-drag { -webkit-app-region:no-drag; }
+#status-dot.looking { animation: dot-breathe 1.6s ease-in-out infinite; }
+@keyframes dot-breathe { 0%, 100% { opacity: .25; } 50% { opacity: .8; } }
+
+#viewport, #track, .line, .row, .layer, .pill, #meta-row, #meta, #status-dot, #accent, #drag-hint { -webkit-app-region:no-drag; }
+#placeholder { -webkit-app-region:no-drag; }
+
+/* A lyric overlay animates on every line change; for anyone who has asked the
+   OS to reduce motion, the line slide is the one movement worth removing. The
+   karaoke fill and the OSD fade stay: they are state, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  #track.animated { transition:none; }
+  #hover-actions, #drag-hint { transition:none; }
+}
+
+
+
+
+

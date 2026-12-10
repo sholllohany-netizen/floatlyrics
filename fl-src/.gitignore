@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-*/
+release/
+*.log
+_*.mjs
+_*.cjs
+_*.png
+

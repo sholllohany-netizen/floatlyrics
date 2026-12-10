@@ -1,0 +1,45 @@
+# Derived and heavyweight: rebuilt from source, never part of a rollback.
+node_modules/
+fl-test/
+fl-build/
+dist*/
+release-*/
+.tmp/
+
+# Build artefacts inside the source tree
+fl-src/dist/
+fl-src/dist-*/
+
+# Logs and scratch
+*.log
+diag*.ndjson
+fl-preview/
+.tmp-*
+
+# Throwaway app-data dirs used to boot-test the packaged build
+_ud-test*/
+# Nested release checkout (its own git repo)
+fl-release/
+_shots20/
+
+# --- keep the public repo to source + docs only ---
+# Local notes, throwaway scripts and build probes stay on disk, not in git.
+.workbuddy/
+.tmp-*
+_*
+fl-preview/
+fl-test/
+FloatLyrics-*.md
+probe.txt
+qa-verify*
+lead-verify.mjs
+
+# --- public surface: only the app source, the docs, workflows and the licence ---
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/README_EN.md
+!/LICENSE
+!/docs/
+!/fl-src/

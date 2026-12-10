@@ -1,0 +1,82 @@
+{
+  "name": "floatlyrics",
+  "productName": "FloatLyrics",
+  "version": "2.5.2",
+  "description": "Floating, karaoke-style synced lyrics over any Windows music player",
+  "main": "src/main/index.js",
+  "type": "module",
+  "author": "FloatLyrics contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/sholllohany-netizen/floatlyrics",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sholllohany-netizen/floatlyrics.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sholllohany-netizen/floatlyrics/issues"
+  },
+  "keywords": [
+    "lyrics",
+    "karaoke",
+    "electron",
+    "windows",
+    "smtc",
+    "desktop-overlay"
+  ],
+  "os": [
+    "win32"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "dist": "electron-builder --win nsis zip"
+  },
+  "dependencies": {
+    "electron-store": "11.0.2"
+  },
+  "devDependencies": {
+    "electron": "42.11.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.floatlyrics.app",
+    "productName": "FloatLyrics",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "artifactName": "FloatLyrics-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "src/ps/**"
+    ],
+    "extraResources": [
+      {
+        "from": "src/extension",
+        "to": "extension"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "assets/icon-256.png"
+    },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": false
+  }
+  }
+}
