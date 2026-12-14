@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: FloatLyrics Website & FAQ
+    url: https://sholllohany-netizen.github.io/floatlyrics/
+    about: Quick start guide, supported players, and FAQ.
+  - name: Latest Windows Releases
+    url: https://github.com/sholllohany-netizen/floatlyrics/releases/latest
+    about: Download the latest Windows installer (.exe) or portable .zip.

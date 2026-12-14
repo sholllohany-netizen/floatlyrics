@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sholllohany-netizen.github.io/floatlyrics/sitemap.xml

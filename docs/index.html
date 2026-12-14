@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloatLyrics — Floating Word-by-Word Karaoke Lyrics for Windows</title>
+  <meta name="description" content="Free, open-source floating desktop karaoke lyrics overlay for Windows 10/11. Works over any window via Windows SMTC + MV3 browser extension for YouTube Music, Spotify, Apple Music, Qishui, NetEase, QQ Music & Kugou.">
+  <meta name="keywords" content="desktop lyrics, floating lyrics, karaoke lyrics, Windows SMTC lyrics, YouTube Music desktop lyrics, Spotify lyrics overlay, 桌面歌词, 悬浮歌词, 逐字歌词, 汽水音乐, 网易云音乐">
+  <link rel="canonical" href="https://sholllohany-netizen.github.io/floatlyrics/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sholllohany-netizen.github.io/floatlyrics/">
+  <meta property="og:title" content="FloatLyrics — Floating Word-by-Word Karaoke Lyrics for Windows">
+  <meta property="og:description" content="Smooth word-by-word desktop lyrics floating over any Windows app. Zero player plugins, 5-source parallel matching, MV3 browser extension, MIT open source.">
+  <meta property="og:image" content="https://sholllohany-netizen.github.io/floatlyrics/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/icon/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FloatLyrics",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "2.5.2",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://sholllohany-netizen.github.io/floatlyrics/",
+    "downloadUrl": "https://github.com/sholllohany-netizen/floatlyrics/releases/latest/download/FloatLyrics-2.5.2-x64.exe",
+    "image": "https://sholllohany-netizen.github.io/floatlyrics/images/og.png",
+    "description": "Floating word-by-word karaoke lyrics overlay for Windows via SMTC and bundled MV3 browser extension with 5-source parallel lyric matching.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('fl-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="#top" aria-label="FloatLyrics">
+        <img src="assets/icon/icon-32.png" width="32" height="32" alt="" class="brand-ic">
+        <span class="brand-name">FloatLyrics</span>
+      </a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="#shots" data-i18n="nav_shots">Screenshots</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#players" data-i18n="nav_players">Players</a>
+        <a href="#start" data-i18n="nav_start">Quick Start</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="head-actions">
+        <button id="langBtn" class="ghost-btn" type="button" aria-label="Switch language">中文</button>
+        <button id="themeBtn" class="ghost-btn" type="button" aria-label="Toggle dark / light theme" data-i18n-aria="theme_aria">
+          <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="gh-link" href="https://github.com/sholllohany-netizen/floatlyrics" target="_blank" rel="noopener" aria-label="GitHub repository" data-i18n-aria="gh_aria">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <p class="hero-badge"><span data-i18n="badge">Free &amp; Open Source · MIT License · Windows 10 / 11</span></p>
+        <h1 class="hero-h1" data-i18n="h1">Word-by-word karaoke lyrics<br class="br-desk">floating over every window</h1>
+        <p class="hero-sub" data-i18n="sub">FloatLyrics listens to Windows SMTC and an optional MV3 browser extension to render smooth syllable-synced lyrics above your browser, IDE, or game — zero player plugins and no music logins required.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="dlMain"
+             href="https://github.com/sholllohany-netizen/floatlyrics/releases/latest/download/FloatLyrics-2.5.2-x64.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="cta_dl">Download Installer (.exe)</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/sholllohany-netizen/floatlyrics/releases/latest/download/FloatLyrics-2.5.2-x64.zip" data-i18n="cta_zip">Portable (.zip)</a>
+          <a class="btn btn-ghost" href="https://github.com/sholllohany-netizen/floatlyrics" target="_blank" rel="noopener" data-i18n="cta_gh">View on GitHub</a>
+        </div>
+        <p class="hero-meta">
+          <span>v2.5.2</span><i aria-hidden="true">·</i>
+          <span data-i18n="meta_size">Installer 98.5 MB</span><i aria-hidden="true">·</i>
+          <span data-i18n="meta_win">Windows 10 / 11 (x64)</span><i aria-hidden="true">·</i>
+          <span data-i18n="meta_free">SHA-256 Verified Releases</span>
+        </p>
+
+        <div class="hero-stage">
+          <figure class="shot-frame">
+            <img src="images/demo.gif" width="960" height="336" alt="FloatLyrics real-time word-by-word karaoke sweep demo" class="shot-img" loading="eager" decoding="async">
+          </figure>
+        </div>
+        <p class="stage-note" data-i18n="stage_note">Live capture from FloatLyrics v2.5.2 — smooth per-word karaoke sweep with click-through lock mode.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="shots">
+      <div class="wrap">
+        <h2 class="sec-h2" data-i18n="shots_h2">Settings Workbench</h2>
+        <p class="sec-sub" data-i18n="shots_sub">Dark-mode settings with 5 one-click presets, live dark/light/aurora wallpaper preview, source latency dashboard, and global hotkey editor.</p>
+        <figure class="shot-frame">
+          <img id="shotMain" class="shot-img"
+               src="images/settings-appearance.png"
+               width="1280" height="880" decoding="async"
+               alt="FloatLyrics appearance settings and live preview">
+          <figcaption id="shotCap" class="shot-cap">Appearance — presets, typography, album-art tint &amp; live preview</figcaption>
+        </figure>
+        <div class="shot-tabs" role="group" aria-label="Switch screenshot" id="shotTabs"></div>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="features">
+      <div class="wrap">
+        <h2 class="sec-h2" data-i18n="feat_h2">Built for daily listening</h2>
+        <div class="feat-grid">
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9h4M6 13h8"/></svg></div>
+            <h3 data-i18n="f1_h">Click-through topmost overlay</h3>
+            <p data-i18n="f1_p">Locked by default so mouse clicks pass right through. Topmost z-order guard keeps lyrics visible when switching apps; press Ctrl+Alt+L anytime to drag or wheel-tune timing.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+            <h3 data-i18n="f2_h">True word-by-word sweep</h3>
+            <p data-i18n="f2_p">Sweeps along each syllable's real sung duration with a centered feathered edge, automatically falling back to line highlighting when a track has no word timeline.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <h3 data-i18n="f3_h">5-source parallel matching</h3>
+            <p data-i18n="f3_p">Queries Qishui (KRC), QQ Music (QRC), Kugou (KRC), NetEase (YRC/LRC), and LRCLIB concurrently with drag-to-reorder priority, bilingual pairing, and circuit-breaker cooldowns.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+            <h3 data-i18n="f4_h">Album-art tint &amp; presets</h3>
+            <p data-i18n="f4_p">Automatically extracts a readable accent color from the playing track's album cover, or pick from 5 built-in presets with custom fonts, outline, glow, and translucent pill.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
+            <h3 data-i18n="f5_h">Per-song offset &amp; .lrc import</h3>
+            <p data-i18n="f5_p">Nudge any track by 100ms via Ctrl+Alt+↑/↓ — FloatLyrics remembers per-song offsets automatically. Or manually search alternate versions and drop in local .lrc files.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+            <h3 data-i18n="f6_h">Bundled MV3 web extension</h3>
+            <p data-i18n="f6_p">Ships with a Manifest V3 browser bridge covering 13 web music sites including YouTube Music, Spotify Web, and Apple Music Web for millisecond-accurate playhead sync.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="players">
+      <div class="wrap">
+        <h2 class="sec-h2" data-i18n="pl_h2">Supported Players</h2>
+        <p class="sec-sub" data-i18n="pl_sub">Works with any Windows SMTC desktop player out of the box, plus 13 web players via the bundled MV3 extension:</p>
+        <ul class="pl-grid">
+          <li class="pl-item"><span class="pl-name">Spotify / Apple Music</span><span class="pl-tag" data-i18n="pl_direct">SMTC Built-in</span></li>
+          <li class="pl-item"><span class="pl-name" data-i18n="pl_qishui">Qishui Music (汽水音乐)</span><span class="pl-tag" data-i18n="pl_native">Native Queue + KRC</span></li>
+          <li class="pl-item"><span class="pl-name" data-i18n="pl_netease">NetEase CloudMusic</span><span class="pl-tag" data-i18n="pl_repair">One-Click SMTC Fix</span></li>
+          <li class="pl-item"><span class="pl-name" data-i18n="pl_qqkg">QQ Music / Kugou</span><span class="pl-tag" data-i18n="pl_direct">SMTC Built-in</span></li>
+          <li class="pl-item"><span class="pl-name">YouTube Music / Web</span><span class="pl-tag tag-ext" data-i18n="pl_ext">MV3 Extension</span></li>
+          <li class="pl-item"><span class="pl-name" data-i18n="pl_other">foobar2000 / PotPlayer / more</span><span class="pl-tag" data-i18n="pl_try">Any SMTC App</span></li>
+        </ul>
+        <p class="pl-note" data-i18n="pl_note">NetEase CloudMusic's optional one-click SMTC repair enforces pinned SHA-256 checksums on every downloaded component.</p>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="start">
+      <div class="wrap">
+        <h2 class="sec-h2" data-i18n="qs_h2">Get started in 3 steps</h2>
+        <ol class="qs-list">
+          <li class="qs">
+            <span class="qs-n" aria-hidden="true">1</span>
+            <div>
+              <h3 data-i18n="qs1_h">Download Installer or Portable ZIP</h3>
+              <p data-i18n="qs1_p">Run the installer or unzip the portable build. If Windows SmartScreen warns about an unsigned open-source binary, click “More info → Run anyway” (SHA256SUMS.txt is included in every release).</p>
+            </div>
+          </li>
+          <li class="qs">
+            <span class="qs-n" aria-hidden="true">2</span>
+            <div>
+              <h3 data-i18n="qs2_h">Play music anywhere</h3>
+              <p data-i18n="qs2_p">Start any song in your favorite desktop player — FloatLyrics detects it via SMTC and starts word-by-word karaoke automatically. For web players, load the bundled extension folder in chrome://extensions.</p>
+            </div>
+          </li>
+          <li class="qs">
+            <span class="qs-n" aria-hidden="true">3</span>
+            <div>
+              <h3 data-i18n="qs3_h">Position, style, and lock</h3>
+              <p data-i18n="qs3_p">Press Ctrl+Alt+L to unlock and drag the lyrics anywhere, Ctrl+Alt+S to customize presets or sources, and Ctrl+Alt+↑/↓ to fine-tune any track's timing.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap wrap-narrow">
+        <h2 class="sec-h2" data-i18n="faq_h2">FAQ</h2>
+        <details class="qa">
+          <summary data-i18n="q1">Why does Windows SmartScreen warn on first launch?</summary>
+          <p data-i18n="a1">FloatLyrics is an independent MIT open-source project without a commercial code-signing certificate. Binaries are compiled directly from source by GitHub Actions and published with SHA256SUMS.txt. Click “More info” → “Run anyway” to proceed.</p>
+        </details>
+        <details class="qa">
+          <summary data-i18n="q2">Do I have to install the browser extension?</summary>
+          <p data-i18n="a2">No. Desktop apps (Spotify, Apple Music, Qishui, QQ Music, Kugou, NetEase, etc.) work automatically via Windows SMTC. The optional MV3 extension is only recommended if you listen on web players like YouTube Music or Spotify Web and want exact playhead sync.</p>
+        </details>
+        <details class="qa">
+          <summary data-i18n="q3">What if a specific song's lyrics are slightly early or late?</summary>
+          <p data-i18n="a3">Press Ctrl+Alt+↑ or Ctrl+Alt+↓ to shift lyrics by 100ms (or use mouse wheel while unlocked). FloatLyrics saves per-song offsets automatically. You can also search alternate lyric versions or import a local .lrc file under Settings → Lyrics.</p>
+        </details>
+        <details class="qa">
+          <summary data-i18n="q4">Does FloatLyrics collect telemetry or require login?</summary>
+          <p data-i18n="a4">Never. No accounts, no ads, no analytics. All Electron renderers run sandboxed with contextIsolation and strict CSP. Network requests go only to the lyric/cover sources you enable.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="req">
+      <div class="wrap">
+        <h2 class="sec-h2" data-i18n="req_h2">System Requirements</h2>
+        <div class="req-grid">
+          <div class="req"><span class="req-k" data-i18n="req_os">Operating System</span><span class="req-v">Windows 10 / 11 (x64)</span></div>
+          <div class="req"><span class="req-k" data-i18n="req_pkg">Installer / Portable</span><span class="req-v" data-i18n="req_pkg_v">98.5 MB / 127 MB</span></div>
+          <div class="req"><span class="req-k" data-i18n="req_test">Automated Tests</span><span class="req-v" data-i18n="req_test_v">217 Unit Tests (CI)</span></div>
+          <div class="req"><span class="req-k" data-i18n="req_lang">Languages</span><span class="req-v" data-i18n="req_lang_v">English / 简体中文</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="assets/icon/icon-32.png" width="28" height="28" alt="" class="brand-ic">
+        <span>FloatLyrics</span>
+      </div>
+      <ul class="foot-links">
+        <li><a href="https://github.com/sholllohany-netizen/floatlyrics" target="_blank" rel="noopener" data-i18n="foot_repo">GitHub Repository</a></li>
+        <li><a href="https://github.com/sholllohany-netizen/floatlyrics/releases" target="_blank" rel="noopener" data-i18n="foot_changelog">Releases</a></li>
+        <li><a href="https://github.com/sholllohany-netizen/floatlyrics/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot_license">MIT License</a></li>
+        <li><a href="https://github.com/sholllohany-netizen/floatlyrics/issues" target="_blank" rel="noopener" data-i18n="foot_issues">Issues</a></li>
+      </ul>
+      <p class="foot-note" data-i18n="foot_note">Lyrics and translations are queried on demand from public third-party services and remain the property of their respective copyright holders. For personal, non-commercial use only.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

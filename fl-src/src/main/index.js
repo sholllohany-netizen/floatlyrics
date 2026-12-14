@@ -165,6 +165,7 @@ if (!app.requestSingleInstanceLock()) {
     autoHide.hidden = false;
     autoHide.reason = '';
     applyVisible(true);
+    if (app.isReady()) openSettingsPanel();
     syncTray();
   });
   app.on('window-all-closed', () => {});

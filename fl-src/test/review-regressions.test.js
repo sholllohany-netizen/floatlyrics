@@ -247,6 +247,7 @@ test('overlay window re-asserts screen-saver topmost on show, blur, and foregrou
   assert.match(overlayWin, /export function ensureTopmost\(\)/, 'overlay-window must export ensureTopmost');
   assert.match(overlayWin, /win\.on\('blur',\s*\(\)\s*=>\s*raiseOverlay\(win\)\)/, 'overlay must re-assert topmost on blur');
   assert.match(mainIdx, /ensureTopmost\(\)/, 'applyForeground must re-assert topmost when switching foreground windows');
+  assert.match(mainIdx, /app\.on\('second-instance',[\s\S]*?openSettingsPanel\(\)/, 're-launching an already-running instance must surface settings panel');
 });
 
 test('every JS/CJS source file in src passes node --check syntax validation', () => {

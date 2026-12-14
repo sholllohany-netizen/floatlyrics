@@ -34,12 +34,15 @@ probe.txt
 qa-verify*
 lead-verify.mjs
 
-# --- public surface: only the app source, the docs, workflows and the licence ---
+# --- public surface: only the app source, the docs, workflows and community files ---
 /*
 !/.gitignore
 !/.github/
 !/README.md
-!/README_EN.md
+!/README_ZH.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/CODE_OF_CONDUCT.md
 !/LICENSE
 !/docs/
 !/fl-src/
