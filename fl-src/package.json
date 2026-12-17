@@ -1,7 +1,7 @@
 {
   "name": "floatlyrics",
   "productName": "FloatLyrics",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "Floating, karaoke-style synced lyrics over any Windows music player",
   "main": "src/main/index.js",
   "type": "module",

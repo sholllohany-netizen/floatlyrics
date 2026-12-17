@@ -53,6 +53,7 @@ import { createSodaNow } from './services/soda-now.js';
 // and wired into ipc.js, but the import here was never added, so every
 // previous/play-pause/next click threw a ReferenceError.
 import { runMediaCommand } from './services/media-control.js';
+import { TelemetryUpdateService, isAllowedReleaseUrl, GITHUB_RELEASES_PAGE } from './services/telemetry-update.js';
 // Interface language. The main process owns the tray menu, the dialogs and the
 // notifications, so the locale has to be resolved here as well as in the panel.
 import { setLocale, resolveLocale, t, translateText } from '../renderer/shared/i18n.js';
@@ -111,6 +112,7 @@ let diag = null;
 // so a restart does not re-learn that a source is dead.
 let lineHealth = null;
 let wordHealth = null;
+let telemetryUpdate = null;
 
 // Auto-hide bookkeeping. `hidden` records that *we* hid the window, so recovery
 // never re-shows a window the user hid themselves, and so a deliberate toggle
@@ -497,6 +499,7 @@ function cleanupOnQuit() {
   beginShutdown();
   if (bridge) bridge.stop();
   if (browserBridge) browserBridge.stop();
+  if (telemetryUpdate) telemetryUpdate.stop();
   // Write the latency/breaker snapshot now: the debounced save would otherwise
   // lose the last few seconds of samples on every clean exit.
   try { lineHealth?.flush(); } catch { /* never block quitting on stats */ }
@@ -629,6 +632,7 @@ function start() {
   let lastLanguage = settings.behavior?.language || 'auto';
   let lastLocked = !!settings.behavior?.locked;
   let lastDemo = !!settings.behavior?.demoMode;
+  let lastAnonymousStats = settings.behavior?.anonymousStats !== false;
   let lastLayoutSnapshot = JSON.stringify({
     fontSizePx: settings.appearance?.fontSizePx,
     visibleLines: settings.appearance?.visibleLines,
@@ -697,6 +701,11 @@ function start() {
         lastAutoStart = autoStart;
         applyAutoStart(next);
       }
+      const anonymousStats = next.behavior?.anonymousStats !== false;
+      if (anonymousStats !== lastAnonymousStats) {
+        lastAnonymousStats = anonymousStats;
+        if (telemetryUpdate) telemetryUpdate.setEnabled(anonymousStats);
+      }
       applyForeground(lastForeground);
       if (next.appearance?.fillColorFromArt && lastPicked && lastPicked.title) {
         send(CH.SMTC_SAMPLE, withCoverColor(lastPicked));
@@ -707,6 +716,14 @@ function start() {
     onOffsetsChanged: () => pushOffsets({ syncPanel: true }),
     openSettings: openSettingsPanel,
     openExtension: openExtensionFolder,
+    checkUpdate: () => (telemetryUpdate
+      ? telemetryUpdate.checkForUpdates()
+      : { ok: false, error: 'unavailable', releaseUrl: GITHUB_RELEASES_PAGE }),
+    openRelease: ({ url } = {}) => {
+      const target = isAllowedReleaseUrl(url) ? url : GITHUB_RELEASES_PAGE;
+      void shell.openExternal(target);
+      return true;
+    },
     // The settings panel's one-click entry shares this pipeline with the tray.
     fixNetease: () => fixNeteaseSync(),
     quit: quitApp,
@@ -1353,6 +1370,16 @@ function start() {
   bridge.start();
 
   attachDevProbe(getOverlay());
+
+  telemetryUpdate = new TelemetryUpdateService({
+    appVersion: app.getVersion(),
+    platform: `${process.platform}-${process.arch}`,
+    enabled: settings.behavior?.anonymousStats !== false,
+    onUpdateAvailable: (info) => {
+      notice(t('发现 FloatLyrics 新版本 v{ver}，可在「设置 → 系统 → 关于」前往下载。', { ver: info.latestVersion }), 8000);
+    },
+  });
+  telemetryUpdate.start();
 
   // A dead renderer is invisible: the window stays transparent, nothing is
   // drawn, no dialog appears, and the main process is still healthy - so the

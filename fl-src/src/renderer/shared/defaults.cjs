@@ -109,6 +109,9 @@ module.exports = {
     // deepMerge backfills this key into every older config, so no migration and
     // no schemaVersion bump is needed.
     language: 'auto',
+    // Opt-out anonymous online presence counter (sends only a per-launch random
+    // session id and app version, never track metadata or hardware ids).
+    anonymousStats: true,
   },
 
   offsets: {

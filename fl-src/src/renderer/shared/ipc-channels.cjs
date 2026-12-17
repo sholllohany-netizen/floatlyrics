@@ -79,6 +79,9 @@ const CH = Object.freeze({
   // Overlay right-click: main pops the native menu, because a frameless
   // transparent window has no menu of its own.
   OVERLAY_CONTEXT_MENU: 'overlay:context-menu',
+  // Manual update check & opening the official GitHub Releases page.
+  APP_CHECK_UPDATE: 'app:check-update',
+  APP_OPEN_RELEASE: 'app:open-release',
 });
 
 module.exports = CH;

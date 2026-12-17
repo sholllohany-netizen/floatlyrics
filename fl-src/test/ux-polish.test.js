@@ -140,6 +140,6 @@ test('the first paint agrees with the defaults file', () => {
 
 test('every control still has a name and the page has not lost one', () => {
   const names = [...settingsHtml.matchAll(/name="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(names.length, 53, 'settings controls changed count');
-  assert.equal(new Set(names).size, 53, 'duplicate control name');
+  assert.equal(names.length, 54, 'settings controls changed count');
+  assert.equal(new Set(names).size, 54, 'duplicate control name');
 });

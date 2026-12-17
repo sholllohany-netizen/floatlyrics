@@ -47,6 +47,8 @@ export function registerIpc(ctx) {
   ipcMain.handle(CH.LYRICS_REPLAY, () => (ctx.replayLyrics ? ctx.replayLyrics() : 'nothing'));
   ipcMain.handle(CH.APP_OPEN_SETTINGS, () => ctx.openSettings && ctx.openSettings());
   ipcMain.handle(CH.APP_OPEN_EXTENSION, () => ctx.openExtension && ctx.openExtension());
+  ipcMain.handle(CH.APP_CHECK_UPDATE, () => (ctx.checkUpdate ? ctx.checkUpdate() : { ok: false, error: 'unavailable' }));
+  ipcMain.handle(CH.APP_OPEN_RELEASE, (_event, payload) => (ctx.openRelease ? ctx.openRelease(payload) : false));
   ipcMain.handle(CH.APP_QUIT, () => ctx.quit());
   ipcMain.handle(CH.APP_INFO, () => ctx.appInfo());
   // Deep-copied on the way out: the panel gets a snapshot to reset single

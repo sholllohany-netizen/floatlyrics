@@ -3,7 +3,7 @@ import { artistSimilarity, bareTitle, foldQuery, normArtist } from './textnorm.j
 import { rankHits } from './wordlyric.js';
 // LRCLIB is the primary source. NetEase is started in parallel as a
 // secondary provider so an empty or slow primary does not block normal tracks.
-const USER_AGENT = 'FloatLyrics/2.5.2 (personal non-commercial desktop lyrics)';
+const USER_AGENT = 'FloatLyrics/2.5.3 (personal non-commercial desktop lyrics)';
 // An exact lookup is an optimisation on top of the search: it may not become
 // the slow path when LRCLIB is having a bad minute.
 const EXACT_TIMEOUT_MS = 1200;

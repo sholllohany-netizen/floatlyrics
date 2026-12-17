@@ -72,7 +72,7 @@ cd floatlyrics/fl-src
 npm install
 
 npm start       # 开发运行
-npm test        # 运行全部 217 项单元测试
+npm test        # 运行全部 223 项单元测试
 npm run dist    # 构建 Windows NSIS 安装包与便携版 zip（输出至 fl-src/dist）
 ```
 
@@ -99,7 +99,7 @@ npm run dist    # 构建 Windows NSIS 安装包与便携版 zip（输出至 fl-s
 
 ## 安全与免责声明
 
-- **隐私与本地化**：Electron 渲染进程全部启用 `sandbox: true`、`contextIsolation: true` 与严格 CSP；除向你启用的歌词源查询歌词及你手动触发的网易云修复外，不收集、不上传任何遥测或个人数据。详见 [SECURITY.md](SECURITY.md)。
+- **隐私与沙箱隔离**：Electron 渲染进程全部启用 `sandbox: true`、`contextIsolation: true` 与严格 CSP；无账号、无广告、绝不上传歌名、听歌记录或设备标识。内置自动检查更新及可选的「匿名在线统计」开关（位于 `设置 → 系统 → 关于`，可随时一键关闭；开启时仅发送每次启动随机生成的临时会话 ID 与版本号，后端代码完全开源在 `stats-worker/`）。详见 [SECURITY.md](SECURITY.md) 与 [隐私政策](https://sholllohany-netizen.github.io/floatlyrics/privacy.html)。
 - **网易云一键修复说明**：该功能仅在你明确点击确认后运行，从上游 GitHub Release（及备用镜像）下载固定版本的 `BetterNCMII.dll`（v1.3.4）与 `InfLink-rs.plugin`（v3.2.11），并强制校验内置的 **SHA-256 哈希**，校验不通过会立即拒绝写入。因涉及向网易云目录写入 `msimg32.dll`（DLL 侧载机制），部分杀毒软件可能产生误报，请按需自主选择是否启用。
 - **歌词版权声明**：FloatLyrics 仅作为本地桌面显示工具，按需实时请求公开的第三方歌词服务；所有歌词内容的版权均归原作者及对应音乐平台所有，请仅用于个人非商业学习与欣赏。
 

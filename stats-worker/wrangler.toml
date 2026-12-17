@@ -1,0 +1,11 @@
+name = "floatlyrics-stats"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+
+[[durable_objects.bindings]]
+name = "PRESENCE_HUB"
+class_name = "PresenceHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PresenceHub"]

@@ -74,7 +74,7 @@ cd floatlyrics/fl-src
 npm install
 
 npm start       # Run in development mode
-npm test        # Run all 217 unit tests
+npm test        # Run all 223 unit tests
 npm run dist    # Build Windows NSIS installer & portable zip (fl-src/dist)
 ```
 
@@ -98,7 +98,7 @@ All shortcuts can be customized in `Settings → System` (press `Backspace` or `
 
 ## Security & Disclaimer
 
-- **Sandboxed & Local-First**: All Electron renderers run with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, and strict CSP. No accounts, no ads, no telemetry. See [SECURITY.md](SECURITY.md).
+- **Sandboxed & Privacy-Respecting**: All Electron renderers run with `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, and strict CSP. No accounts, no ads, no tracking of listening history. The optional anonymous active counter (`Settings → System → About`, opt-out anytime) sends only a per-launch random session UUID and app version alongside automatic update checks. See [SECURITY.md](SECURITY.md) and our [Privacy Policy](https://sholllohany-netizen.github.io/floatlyrics/privacy.html).
 - **NetEase SMTC Repair**: Runs only when explicitly triggered and confirmed by the user. Downloads pinned releases of `BetterNCMII.dll` (`v1.3.4`) and `InfLink-rs.plugin` (`v3.2.11`) and enforces pinned **SHA-256 checksum verification** before writing to disk. Because DLL sideloading (`msimg32.dll`) is involved, some antivirus engines may raise a false positive.
 - **Lyrics Copyright**: FloatLyrics is a local display client that queries public third-party lyric services on demand. All lyrics remain the property of their respective copyright holders. For personal, non-commercial use only.
 

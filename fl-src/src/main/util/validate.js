@@ -141,6 +141,7 @@ export const SCHEMA = {
     demoMode: bool,
     preferredApps: appList,
     language: oneOf(LANGUAGE_CHOICES),
+    anonymousStats: bool,
   },
   hotkeys: {
     toggleLock: hotkey,

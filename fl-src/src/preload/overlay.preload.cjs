@@ -55,6 +55,8 @@ const CH = {
   LOCAL_LYRICS_CLEAR: 'local-lyrics:clear',
   OVERLAY_COMMAND: 'overlay:command',
   OVERLAY_CONTEXT_MENU: 'overlay:context-menu',
+  APP_CHECK_UPDATE: 'app:check-update',
+  APP_OPEN_RELEASE: 'app:open-release',
 };
 
 // Every on* returns an unsubscribe function; ipcRenderer itself is never exposed.

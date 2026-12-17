@@ -55,6 +55,7 @@ const FIELDS = {
   // Interface language. Changing it re-renders the panel in place (see the
   // change handler below) -- it is not a look that only takes effect next open.
   language: ['behavior', 'language'],
+  anonymousStats: ['behavior', 'anonymousStats'],
   fillColorFromArt: ['appearance', 'fillColorFromArt'],
   showTranslation: ['appearance', 'showTranslation'],
   translationScale: ['appearance', 'translationScale'],
@@ -1136,6 +1137,24 @@ document.querySelectorAll('[data-action]').forEach((btn) => {
       await toggleRawLog();
     } else if (act === 'open-wizard') {
       window.__flWizard?.open();
+    } else if (act === 'check-update') {
+      btn.disabled = true;
+      try {
+        const res = await settingsApi.checkUpdate();
+        if (!res || !res.ok) {
+          showToast(`检查更新失败：${res?.error || '网络异常'}`);
+        } else if (res.hasUpdate) {
+          if (confirm(t('发现新版本 v{ver}（当前 v{cur}），是否前往下载页面？', { ver: res.latestVersion, cur: res.currentVersion }))) {
+            await settingsApi.openRelease(res.releaseUrl);
+          }
+        } else {
+          showToast(`当前已是最新版本 v${res.currentVersion}`);
+        }
+      } catch (e) {
+        showToast(`检查更新失败：${e?.message || '未知错误'}`);
+      } finally {
+        btn.disabled = false;
+      }
     }
   });
 });

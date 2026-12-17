@@ -46,7 +46,7 @@
       sub: 'FloatLyrics 通过 Windows SMTC 与可选 MV3 浏览器扩展自动识别播放进度，在浏览器、代码编辑器或游戏上方呈现丝滑逐字悬浮歌词——无需给播放器装插件，无需登录音乐账号。',
       cta_dl: '下载安装版 (.exe)', cta_zip: '便携版 (.zip)', cta_gh: 'GitHub 仓库',
       meta_size: '安装版 98.5 MB', meta_win: 'Windows 10 / 11 (x64)', meta_free: '云端自动构建 · 附 SHA-256 校验',
-      stage_note: 'FloatLyrics v2.5.2 实机录屏：按字真实时长扫光，默认锁定鼠标穿透。',
+      stage_note: 'FloatLyrics v2.5.3 实机录屏：按字真实时长扫光，默认锁定鼠标穿透。',
       shots_h2: '暗色设置工作台',
       shots_sub: '内置 5 套外观预设、深色/浅色/极光壁纸实时预览、五源健康延迟监控与全局快捷键冲突检测。',
       feat_h2: '为日常听歌打磨的细节',
@@ -82,13 +82,13 @@
       a2: '不必须。汽水、Spotify、Apple Music、QQ、酷狗、网易云等桌面播放器通过 Windows SMTC 开箱即用；仅在浏览器听 YouTube Music / Spotify Web 等网页播放器时推荐加载扩展以获得精确进度。',
       q3: '某一首歌词偏快或偏慢怎么调？',
       a3: '直接按 Ctrl+Alt+↑ / Ctrl+Alt+↓（每次 100ms），或在解锁状态下滚动鼠标滚轮，程序会自动记住这首歌的偏移；也可以在「设置 → 歌词」手动搜索换源或导入本地 .lrc 文件。',
-      q4: '会收集隐私或要求登录账号吗？',
-      a4: '不会。无账号、无广告、无遥测，Electron 渲染进程全沙箱隔离并启用严格 CSP，仅向你开启的歌词源发起查询请求。',
+      q4: '会收集个人隐私或要求登录账号吗？',
+      a4: '不会。无账号、无广告，不记录 IP 与听歌历史，Electron 渲染进程全沙箱隔离并启用严格 CSP。内置检查更新与可选的「匿名在线统计」（仅发送每次启动随机生成的临时 UUID 与版本号，可在 设置 → 系统 → 关于 随时一键关闭），详见隐私政策。',
       req_h2: '系统要求',
       req_os: '操作系统', req_pkg: '安装版 / 便携版', req_pkg_v: '98.5 MB / 127 MB',
-      req_test: '自动化测试', req_test_v: '217 项单测 (CI 全绿)',
+      req_test: '自动化测试', req_test_v: '223 项单测 (CI 全绿)',
       req_lang: '界面语言', req_lang_v: '简体中文 / English',
-      foot_repo: 'GitHub 仓库', foot_changelog: '历史版本', foot_license: 'MIT 协议', foot_issues: '问题反馈',
+      foot_repo: 'GitHub 仓库', foot_changelog: '历史版本', foot_license: 'MIT 协议', foot_privacy: '隐私政策', foot_issues: '问题反馈',
       foot_note: '歌词与翻译按需实时请求自第三方公开服务，版权归原作者及对应音乐平台所有，仅供个人非商业学习与欣赏。'
     }
   };

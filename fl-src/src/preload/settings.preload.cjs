@@ -55,6 +55,8 @@ const CH = {
   LOCAL_LYRICS_CLEAR: 'local-lyrics:clear',
   OVERLAY_COMMAND: 'overlay:command',
   OVERLAY_CONTEXT_MENU: 'overlay:context-menu',
+  APP_CHECK_UPDATE: 'app:check-update',
+  APP_OPEN_RELEASE: 'app:open-release',
 };
 
 const on = (channel) => (cb) => {
@@ -90,6 +92,8 @@ contextBridge.exposeInMainWorld('Settings', {
   // the renderer must not be able to mutate what the main process validates.
   defaults: () => ipcRenderer.invoke(CH.APP_DEFAULTS),
   openExtension: () => ipcRenderer.invoke(CH.APP_OPEN_EXTENSION),
+  checkUpdate: () => ipcRenderer.invoke(CH.APP_CHECK_UPDATE),
+  openRelease: (url) => ipcRenderer.invoke(CH.APP_OPEN_RELEASE, { url }),
   nowPlaying: () => ipcRenderer.invoke(CH.APP_NOW_PLAYING),
   sourcesStatus: () => ipcRenderer.invoke(CH.APP_SOURCES_STATUS),
   // Fires whenever main logs a new decision (pick / verdict / word / search).

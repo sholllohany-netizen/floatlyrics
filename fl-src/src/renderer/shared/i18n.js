@@ -615,6 +615,12 @@ export const MESSAGES = {
     '点击或将 .lrc 文件拖到这里，或粘贴到下面': 'Click or drop an .lrc file here, or paste below',
     '已读入 {name}': 'Loaded {name}',
     '歌词偏移 {offset}': 'Lyric offset {offset}',
+    '检查更新': 'Check for updates',
+    '匿名在线统计': 'Anonymous active counter',
+    '当前已是最新版本 v{ver}': 'Already up to date (v{ver})',
+    '检查更新失败：{err}': 'Update check failed: {err}',
+    '发现新版本 v{ver}（当前 v{cur}），是否前往下载页面？': 'New version v{ver} is available (current: v{cur}). Open the download page?',
+    '发现 FloatLyrics 新版本 v{ver}，可在「设置 → 系统 → 关于」前往下载。': 'FloatLyrics v{ver} is available. Open Settings → System → About to download.',
   },
 };
 
