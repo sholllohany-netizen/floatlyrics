@@ -621,6 +621,7 @@ export const MESSAGES = {
     '检查更新失败：{err}': 'Update check failed: {err}',
     '发现新版本 v{ver}（当前 v{cur}），是否前往下载页面？': 'New version v{ver} is available (current: v{cur}). Open the download page?',
     '发现 FloatLyrics 新版本 v{ver}，可在「设置 → 系统 → 关于」前往下载。': 'FloatLyrics v{ver} is available. Open Settings → System → About to download.',
+    '微软商店版不包含第三方客户端组件写入功能。网易云桌面版将自动使用本地时间估算同步歌词，或在网页版搭配浏览器扩展使用。': 'The Microsoft Store edition does not modify third-party player files. NetEase CloudMusic will use built-in local timing estimation, or pair the web player with the bundled browser extension.',
   },
 };
 

@@ -6,7 +6,7 @@ import { t } from '../renderer/shared/i18n.js';
 
 let tray = null;
 let handlers = {};
-let state = { locked: true, visible: true, demo: false, hasMedia: false, fixing: false };
+let state = { locked: true, visible: true, demo: false, hasMedia: false, fixing: false, storeEdition: false };
 
 export function createTray(h) {
   handlers = h;
@@ -67,14 +67,18 @@ function rebuild() {
       { label: t('设置…'), click: () => handlers.openSettings && handlers.openSettings() },
       { type: 'separator' },
       { label: t('重新居中'), click: () => handlers.recenter && handlers.recenter() },
-      { type: 'separator' },
-      // Disabled while a fix is running: a second click would race it, and the
-      // label says why the item is inert.
-      {
-        label: state.fixing ? t('正在修复网易云同步…') : t('修复网易云歌词同步'),
-        enabled: !state.fixing,
-        click: () => handlers.fixNetease && handlers.fixNetease(),
-      },
+      ...(state.storeEdition
+        ? []
+        : [
+            { type: 'separator' },
+            // Disabled while a fix is running: a second click would race it, and the
+            // label says why the item is inert.
+            {
+              label: state.fixing ? t('正在修复网易云同步…') : t('修复网易云歌词同步'),
+              enabled: !state.fixing,
+              click: () => handlers.fixNetease && handlers.fixNetease(),
+            },
+          ]),
       { type: 'separator' },
       { label: t('退出 FloatLyrics'), click: () => handlers.quit && handlers.quit() },
     ]),

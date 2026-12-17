@@ -31,7 +31,7 @@ import { COVERISH, MIN_TITLE_SIM } from './match.js';
 import { bareTitle, foldQuery } from './textnorm.js';
 import { artistSimilarity, diceSimilarity, normArtist, normTitle } from './textnorm.js';
 
-const USER_AGENT = 'FloatLyrics/2.5.3 (personal non-commercial desktop lyrics)';
+const USER_AGENT = 'FloatLyrics/2.5.4 (personal non-commercial desktop lyrics)';
 // Two of the three endpoints are ordinary web APIs and reject the library UA.
 const BROWSER_UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';

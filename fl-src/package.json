@@ -1,7 +1,7 @@
 {
   "name": "floatlyrics",
   "productName": "FloatLyrics",
-  "version": "2.5.3",
+  "version": "2.5.4",
   "description": "Floating, karaoke-style synced lyrics over any Windows music player",
   "main": "src/main/index.js",
   "type": "module",
@@ -29,7 +29,8 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test \"test/**/*.test.js\"",
-    "dist": "electron-builder --win nsis zip"
+    "dist": "electron-builder --win nsis zip",
+    "dist:store": "electron-builder --win nsis --publish never -c.extraMetadata.floatlyricsEdition=store -c.artifactName=FloatLyrics-${version}-store-${arch}.${ext}"
   },
   "dependencies": {
     "electron-store": "11.0.2"

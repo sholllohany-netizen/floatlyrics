@@ -1196,6 +1196,10 @@ async function renderAppInfo() {
   document.getElementById('info-config-path').textContent = info.configPath;
   document.getElementById('info-cache-dir').textContent = info.cacheDir;
   document.getElementById('info-platform').textContent = info.platform;
+  if (info.storeEdition) {
+    const fixBtn = document.querySelector('[data-action="fix-netease"]');
+    if (fixBtn) fixBtn.hidden = true;
+  }
 }
 
 // Stats

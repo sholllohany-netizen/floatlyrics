@@ -74,7 +74,7 @@ cd floatlyrics/fl-src
 npm install
 
 npm start       # Run in development mode
-npm test        # Run all 223 unit tests
+npm test        # Run all 225 unit tests
 npm run dist    # Build Windows NSIS installer & portable zip (fl-src/dist)
 ```
 

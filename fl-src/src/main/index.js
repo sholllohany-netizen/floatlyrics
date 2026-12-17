@@ -54,6 +54,7 @@ import { createSodaNow } from './services/soda-now.js';
 // previous/play-pause/next click threw a ReferenceError.
 import { runMediaCommand } from './services/media-control.js';
 import { TelemetryUpdateService, isAllowedReleaseUrl, GITHUB_RELEASES_PAGE } from './services/telemetry-update.js';
+import { isStoreBuild } from './util/edition.js';
 // Interface language. The main process owns the tray menu, the dialogs and the
 // notifications, so the locale has to be resolved here as well as in the panel.
 import { setLocale, resolveLocale, t, translateText } from '../renderer/shared/i18n.js';
@@ -113,6 +114,7 @@ let diag = null;
 let lineHealth = null;
 let wordHealth = null;
 let telemetryUpdate = null;
+const STORE_EDITION = isStoreBuild();
 
 // Auto-hide bookkeeping. `hidden` records that *we* hid the window, so recovery
 // never re-shows a window the user hid themselves, and so a deliberate toggle
@@ -185,6 +187,7 @@ function syncTray() {
     // The transport items are only meaningful with a session to talk to.
     hasMedia: !!(lastPicked && lastPicked.title),
     fixing: fixState.running,
+    storeEdition: STORE_EDITION,
   });
 }
 
@@ -552,19 +555,33 @@ function start() {
   createOverlayWindow();
   warmLyricHosts(settings);
 
-  const neteaseFixer = new NeteaseFixer();
-  const neteaseNudge = new NeteaseNudge({ statePath: path.join(app.getPath('userData'), 'netease-nudge.json') });
+  const neteaseFixer = STORE_EDITION ? null : new NeteaseFixer();
+  const neteaseNudge = STORE_EDITION ? null : new NeteaseNudge({ statePath: path.join(app.getPath('userData'), 'netease-nudge.json') });
   // Detection, prompt, download and install live in their own module now; the
   // only thing it borrows is the running flag, which the tray reads too.
-  const { fixNeteaseSync, showNudgePrompt, showNudgeVerified, showNudgeStale } = createNeteaseFix({
-    fixer: neteaseFixer,
-    nudge: neteaseNudge,
-    say,
-    msgBox,
-    notify,
-    syncTray,
-    state: fixState,
-  });
+  const { fixNeteaseSync, showNudgePrompt, showNudgeVerified, showNudgeStale } = STORE_EDITION
+    ? {
+        fixNeteaseSync: async () => {
+          await msgBox({
+            type: 'info',
+            title: 'FloatLyrics',
+            message: '微软商店版不包含第三方客户端组件写入功能。网易云桌面版将自动使用本地时间估算同步歌词，或在网页版搭配浏览器扩展使用。',
+          });
+          return false;
+        },
+        showNudgePrompt: () => {},
+        showNudgeVerified: () => {},
+        showNudgeStale: () => {},
+      }
+    : createNeteaseFix({
+        fixer: neteaseFixer,
+        nudge: neteaseNudge,
+        say,
+        msgBox,
+        notify,
+        syncTray,
+        state: fixState,
+      });
 
   const actions = {
     toggleLock: doToggleLock,
@@ -885,6 +902,7 @@ function start() {
       configPath: path.join(app.getPath('userData'), 'config.json'),
       cacheDir,
       extensionDir: extensionPath(),
+      storeEdition: STORE_EDITION,
     }),
     nowPlaying: () => ({
       sample: lastPicked,
@@ -1357,11 +1375,13 @@ function start() {
       publishPicked(picked, reason);
       // Watch NetEase's broken-timeline symptom and nudge the user toward the
       // one-click fix; once applied, confirm the timeline came back.
-      neteaseNudge.observe(picked).then((action) => {
-        if (action === 'prompt') showNudgePrompt();
-        else if (action === 'verify') showNudgeVerified();
-        else if (action === 'fix-stale') showNudgeStale();
-      }).catch(() => {});
+      if (neteaseNudge) {
+        neteaseNudge.observe(picked).then((action) => {
+          if (action === 'prompt') showNudgePrompt();
+          else if (action === 'verify') showNudgeVerified();
+          else if (action === 'fix-stale') showNudgeStale();
+        }).catch(() => {});
+      }
     },
     onStatus: (status) => {
       if (!status.ok) console.warn('[FloatLyrics] smtc bridge:', status.reason);

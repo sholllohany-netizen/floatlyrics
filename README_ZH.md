@@ -72,7 +72,7 @@ cd floatlyrics/fl-src
 npm install
 
 npm start       # 开发运行
-npm test        # 运行全部 223 项单元测试
+npm test        # 运行全部 225 项单元测试
 npm run dist    # 构建 Windows NSIS 安装包与便携版 zip（输出至 fl-src/dist）
 ```
 
